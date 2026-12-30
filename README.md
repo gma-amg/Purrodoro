@@ -1,32 +1,19 @@
-# Purrodoro
+![Purrodoro — A pixel-art orange cat that lives on your screen as a Pomodoro timer](docs/hero.png)
 
-<p>
-  <img src="build/icon.png" alt="Purrodoro icon" width="72" align="left" hspace="14" />
-  <strong>A pixel-art orange cat that lives on your screen as a Pomodoro timer.</strong><br/>
-  Purrodoro naps quietly in the corner while you focus, notices if you wander away from your computer, and unleashes yarn across your screen when it's time to take a break.
-</p>
+Purrodoro is a tiny desktop Pomodoro companion that floats transparently over your windows. It naps quietly while you focus, notices if you wander away from your computer, and unleashes yarn across your screen when it's time to take a break.
 
-<br clear="left"/>
-
-![Purrodoro on your desktop: focus mode and break yarn takeover](docs/in-action.png)
+![Purrodoro floating on a desktop](docs/desktop.png)
 
 ## What it does
 
 - **Stays out of your way while you work** — floats transparently above your windows with a compact timer pill and lets clicks pass through empty space around the cat.
 - **Reacts to you** — click the cat to pet it (it purrs with hearts), drag it to any corner of your screen, or leave your desk and watch it look around, meow, and dramatically cry because it misses you.
-- **Three timer modes** — classic **Pomodoro** (25m focus / 5m short break / 15m long break every 4th session), **Custom** intervals, or **Screen-time only** (just reminds you to rest after continuous screen time, default 2 hours).
+- **Three timer modes** — classic **Pomodoro** (25m focus / 5m short break / 15m long break every 4th session), **Custom** intervals, or **Screen-time only** (reminds you to rest after continuous screen time, default 2 hours).
 - **Three break styles**:
   - **Gentle** — cat and speech bubble only.
   - **Playful** — the cat patrols your screen and fills it with red yarn, with a **Snooze 5 min** option.
   - **Persistent** — full yarn takeover with no snooze button.
-
-![Purrodoro cat moods](docs/cat-moods.png)
-
-## First-launch setup
-
-The first time you open Purrodoro, a quick three-step wizard lets you name your cat (default: **Marmalade**), pick your focus rhythm, and choose how insistent your break reminders should be. You can reopen setup anytime from the right-click or tray menu.
-
-![Three-step first-launch setup](docs/setup-wizard.png)
+- **Quick first-launch setup** — a three-step wizard lets you name your cat (default: **Marmalade**), pick your focus rhythm, and choose your break style. You can reopen setup anytime from the menu.
 
 ## How to install
 
