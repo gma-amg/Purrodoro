@@ -1,4 +1,73 @@
-{"name":"purrodoro","version":"0.1.0","description":"A Pomodoro cat on your screen","author":"Garima Mazumdar","main":"main.js",
-"scripts":{"start":"electron .","dist":"electron-builder"},
-"devDependencies":{"electron":"33.2.0","electron-builder":"25.1.8"},
-"build":{"appId":"com.purrodoro.app","productName":"Purrodoro","files":["*.js","*.html"],"mac":{"target":"dmg"},"win":{"target":"nsis"}}}
+{
+  "name": "purrodoro",
+  "version": "0.1.0",
+  "description": "A Pomodoro cat on your screen",
+  "author": "Garima Mazumdar",
+  "homepage": "https://github.com/gma-amg/Purrodoro",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "33.2.0",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.purrodoro.app",
+    "productName": "Purrodoro",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "*.js",
+      "*.html"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Purrodoro-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Purrodoro-${version}-win-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Purrodoro"
+    },
+    "linux": {
+      "category": "Utility",
+      "maintainer": "Garima Mazumdar <70461308+gma-amg@users.noreply.github.com>",
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "Purrodoro-${version}-linux-${arch}.${ext}"
+    }
+  }
+}
