@@ -69,6 +69,9 @@
         "deb"
       ],
       "artifactName": "Purrodoro-${version}-linux-${arch}.${ext}"
+    },
+    "deb": {
+      "afterInstall": "build/linux-after-install.sh"
     }
   }
 }
