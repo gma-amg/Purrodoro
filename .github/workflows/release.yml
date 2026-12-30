@@ -89,11 +89,18 @@ jobs:
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             TAG="${GITHUB_REF_NAME}"
-          elif [[ -n "${INPUT_TAG}" ]]; then
-            TAG="${INPUT_TAG}"
           else
-            VERSION=$(node -p "require('./package.json').version")
-            TAG="v${VERSION}"
+            if [[ -n "${INPUT_TAG}" ]]; then
+              TAG="${INPUT_TAG}"
+            else
+              VERSION=$(node -p "require('./package.json').version")
+              TAG="v${VERSION}"
+            fi
+            TAG_SHA=$(git ls-remote --tags origin "refs/tags/${TAG}" "refs/tags/${TAG}^{}" | tail -n1 | awk '{print $1}')
+            if [[ -n "${TAG_SHA}" && "${TAG_SHA}" != "${GITHUB_SHA}" ]]; then
+              echo "Error: tag ${TAG} already points to ${TAG_SHA}, not ${GITHUB_SHA}" >&2
+              exit 1
+            fi
           fi
           echo "name=${TAG}" >> "$GITHUB_OUTPUT"
         env:
@@ -103,6 +110,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.name }}
+          target_commitish: ${{ github.sha }}
           name: Purrodoro ${{ steps.tag.outputs.name }}
           generate_release_notes: true
           files: release-assets/*
