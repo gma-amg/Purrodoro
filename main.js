@@ -31,7 +31,7 @@ function send(){if(win&&!win.isDestroyed())win.webContents.send('state',{...s,cf
   if(tray)tray.setToolTip(`${cfg.name}: ${s.mode}`)}
 function openSetup(){
   if(setup)return setup.focus();
-  setup=new BrowserWindow({width:520,height:640,resizable:false,title:'Purrodoro setup',autoHideMenuBar:true,webPreferences:web});
+  setup=new BrowserWindow({width:520,height:640,resizable:false,title:'Purrodoro setup',icon:path.join(__dirname,'build/icons/256x256.png'),autoHideMenuBar:true,webPreferences:web});
   setup.loadFile('setup.html');app.focus({steal:true});
   setup.on('closed',()=>setup=null)}
 const menu=()=>Menu.buildFromTemplate([
@@ -39,8 +39,12 @@ const menu=()=>Menu.buildFromTemplate([
   {label:'Take a break now',click:()=>{actions.breakNow();send()}},
   {label:'Reset',click:()=>{actions.reset();send()}},
   {type:'separator'},{label:'Set up session…',click:openSetup},
+  ...(process.platform==='darwin'||process.platform==='win32'?[{label:'Launch at login',type:'checkbox',checked:app.getLoginItemSettings().openAtLogin,click:m=>app.setLoginItemSettings({openAtLogin:m.checked})}]:[]),
   {type:'separator'},{label:'Quit Purrodoro',role:'quit'}]);
 
+if(!app.requestSingleInstanceLock())app.quit();
+else{
+app.on('second-instance',()=>{if(setup)setup.focus();else if(win){win.show();win.focus()}});
 app.whenReady().then(()=>{
   file=path.join(app.getPath('userData'),'settings.json');
   let first=false;try{cfg={...cfg,...JSON.parse(fs.readFileSync(file,'utf8'))}}catch{first=true}
@@ -68,3 +72,4 @@ app.whenReady().then(()=>{
   app.on('window-all-closed',()=>{});
   setInterval(tick,500);
 });
+}
