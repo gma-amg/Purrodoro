@@ -25,7 +25,8 @@
     },
     "files": [
       "*.js",
-      "*.html"
+      "*.html",
+      "build/icons/256x256.png"
     ],
     "mac": {
       "category": "public.app-category.productivity",
@@ -63,7 +64,7 @@
     "linux": {
       "category": "Utility",
       "maintainer": "Garima Mazumdar <70461308+gma-amg@users.noreply.github.com>",
-      "icon": "build/icon.png",
+      "icon": "build/icons",
       "target": [
         "AppImage",
         "deb"

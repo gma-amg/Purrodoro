@@ -31,7 +31,7 @@ function send(){if(win&&!win.isDestroyed())win.webContents.send('state',{...s,cf
   if(tray)tray.setToolTip(`${cfg.name}: ${s.mode}`)}
 function openSetup(){
   if(setup)return setup.focus();
-  setup=new BrowserWindow({width:520,height:640,resizable:false,title:'Purrodoro setup',autoHideMenuBar:true,webPreferences:web});
+  setup=new BrowserWindow({width:520,height:640,resizable:false,title:'Purrodoro setup',icon:path.join(__dirname,'build/icons/256x256.png'),autoHideMenuBar:true,webPreferences:web});
   setup.loadFile('setup.html');app.focus({steal:true});
   setup.on('closed',()=>setup=null)}
 const menu=()=>Menu.buildFromTemplate([
