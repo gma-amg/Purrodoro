@@ -19,6 +19,7 @@
   "build": {
     "appId": "com.purrodoro.app",
     "productName": "Purrodoro",
+    "afterPack": "build/afterPack.js",
     "directories": {
       "buildResources": "build"
     },
