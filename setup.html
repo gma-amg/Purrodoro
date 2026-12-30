@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Purrodoro setup</title>
+<style>
+body{margin:0;padding:24px;background:#fffaf0;color:#3b1f10;font:700 14px ui-rounded,system-ui,sans-serif}
+header,footer,.row{display:flex;gap:10px;justify-content:space-between}
+#step{background:#fbe3bd;border:2px solid #3b1f10;border-radius:20px;padding:5px 14px;font-size:12px}
+canvas{display:block;width:180px;margin:10px auto;image-rendering:pixelated}
+h1{text-align:center;font-size:24px;margin:8px 0}p{text-align:center;color:#7a4a30}
+section{min-height:250px}label{display:block;flex:1;margin-top:12px}
+input,select{box-sizing:border-box;width:100%;margin-top:6px;padding:10px;font:inherit;border:2px solid #3b1f10;border-radius:12px;background:#fff}
+button{font:inherit;color:inherit;background:#fff;border:2px solid #3b1f10;box-shadow:2px 3px 0 #3b1f10;border-radius:12px;padding:9px 16px;cursor:pointer}
+button.on,#next{background:#e0852f;color:#fff}.row button{flex:1}
+</style>
+<header><span id="step"></span><button id="skip">Skip</button></header>
+<canvas id="cat" width="60" height="48"></canvas>
+<section data-title="Meet your Purrodoro cat!">
+<p>It sleeps while you focus, misses you if you wander off, and unleashes yarn when it’s time to rest.</p>
+<label>Name your orange cat<input id="name" maxlength="20"></label></section>
+<section data-title="Choose your focus rhythm" hidden>
+<label>Timer mode</label><div class="row" style="margin-top:6px"><button data-mode="pomodoro">Pomodoro</button><button data-mode="custom">Custom</button><button data-mode="screen">Screen-time only</button></div>
+<div class="row" id="times"><label>Focus (min)<input id="focus" type="number" min="1"></label><label>Short break (min)<input id="short" type="number" min="1"></label></div>
+<label id="longbox">Long break, every 4th (min)<input id="long" type="number" min="1"></label></section>
+<section data-title="Pick a break style" hidden>
+<label>How should your cat interrupt?<select id="style">
+<option value="gentle">Gentle: cat and speech bubble only</option>
+<option value="playful">Playful: yarn takeover, with snooze</option>
+<option value="persistent">Persistent: yarn takeover, no snooze</option></select></label>
+<label>Screen-time reminder (min)<input id="screen" type="number" min="1"></label></section>
+<footer><button id="back">Back</button><button id="next"></button></footer>
+<script src="cat.js"></script><script src="setup.js"></script>

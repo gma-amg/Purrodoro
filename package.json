@@ -1,0 +1,4 @@
+{"name":"purrodoro","version":"0.1.0","description":"A Pomodoro cat on your screen","author":"Garima Mazumdar","main":"main.js",
+"scripts":{"start":"electron .","dist":"electron-builder"},
+"devDependencies":{"electron":"33.2.0","electron-builder":"25.1.8"},
+"build":{"appId":"com.purrodoro.app","productName":"Purrodoro","files":["*.js","*.html"],"mac":{"target":"dmg"},"win":{"target":"nsis"}}}
